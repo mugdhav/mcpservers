@@ -378,34 +378,35 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
     # Header
     gr.Markdown("""
     # 🎬 Local AI Media Scout
-    ### MCP Server for AI-Powered Media Search
+    ### MCP Server for AI-Powered Local Media Indexing and Search
 
     **What is this?**
-    An MCP (Model Context Protocol) server that gives AI assistants access to your local photos and videos through natural language search—all processing happens on your machine.
+    An MCP (Model Context Protocol) server that gives AI agents access to your local photos and videos through indexing and natural language search — all processing happens on your machine.
 
     **Use it with:**
+    - 🌐 This Web UI on you machine or on Hugging Face Spaces (for testing and direct use)
     - 🤖 Claude Desktop (via MCP integration)
     - 💻 Coding agents and AI assistants (local or cloud)
-    - 🌐 This Web UI (for testing and direct use)
+
 
     **How it works:**
-    1. Indexes your local media using [SigLIP](https://huggingface.co/google/siglip-base-patch16-224) (local AI vision model)
-    2. Exposes semantic search via MCP protocol
-    3. AI assistants can find your media using natural descriptions
+    1. Indexes your local media using [SigLIP](https://huggingface.co/google/siglip-base-patch16-224) (local AI vision model).
+    2. Exposes semantic search via MCP protocol.
+    3. Enables AI agents to look up your local media using natural language queries.
 
     **🔒 Privacy-First Architecture:**
-    - ✓ SigLIP AI model runs entirely on your CPU/GPU
-    - ✓ All indexing and search happens locally
-    - ✓ Media files never uploaded or transmitted
-    - ✓ MCP connections are local-only (localhost)
-    - ✓ No external API calls or cloud dependencies
+    - ✓ SigLIP AI model runs entirely on your CPU/GPU.
+    - ✓ All indexing and search happens locally.
+    - ✓ Media files never uploaded or transmitted.
+    - ✓ MCP connections are local-only (localhost).
+    - ✓ No external API calls or cloud dependencies.
 
     **Available MCP Tools:**
 
     AI assistants connected to this server can use these tools:
 
     - **`semantic_search(query, media_type, top_k)`**
-      Search your media using natural language (e.g., "sunset at beach", "people celebrating")
+      Search your media using natural language (for example, "sunset at beach", "people celebrating")
 
     - **`get_media_details(file_path)`**
       Get metadata about a specific media file (size, type, indexed status)
@@ -581,11 +582,19 @@ if __name__ == "__main__":
     print("=" * 60)
     print("\nPress Ctrl+C to stop\n")
 
-    demo.launch(
-        mcp_server=True,          # Enable MCP server
-        server_name="127.0.0.1",  # localhost only for privacy
-        server_port=7860,
-        share=False,              # Never share publicly - local only
-        show_error=True,
-        quiet=False
-    )
+    # Check if running in Hugging Face Space
+    is_space = os.getenv("SPACE_ID") is not None
+    
+    launch_kwargs = {
+        "mcp_server": True,
+        "show_error": True,
+        "quiet": False
+    }
+    
+    if not is_space:
+        # Local settings
+        launch_kwargs["server_name"] = "127.0.0.1"
+        launch_kwargs["server_port"] = 7860
+        launch_kwargs["share"] = False
+    
+    demo.launch(**launch_kwargs)

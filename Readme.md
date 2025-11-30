@@ -1,3 +1,17 @@
+---
+title: Local AI Media Scout
+emoji: 🎬
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: 5.9.1
+app_file: app.py
+pinned: false
+tags:
+- building-mcp-track-consumer
+- mcp
+---
+
 # 🎬 Local AI Media Scout
 
 **Privacy-First Semantic Media Search MCP Server**
