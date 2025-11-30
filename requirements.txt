@@ -1,0 +1,9 @@
+gradio[mcp]>=6.0.0
+transformers>=4.35.0
+torch>=2.0.0
+torchvision>=0.15.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+faiss-cpu>=1.7.4
+python-dotenv>=1.0.0
+sentencepiece>=0.2.0
