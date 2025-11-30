@@ -381,50 +381,56 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
     ### MCP Server for AI-Powered Local Media Indexing and Search
     """)
 
-    # Three cards in a row
-    with gr.Row():
+    # Three cards in a row with equal height
+    with gr.Row(equal_height=True):
         # Card 1: What is this + Use it with
-        with gr.Column():
+        with gr.Column(scale=1):
             gr.HTML("""
-            <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1.5rem; height: 100%;">
-                <h3 style="margin-top: 0; color: #1f2937; font-size: 1.125rem;">💡 What is this?</h3>
-                <p style="color: #4b5563; line-height: 1.6;">
-                    An MCP (Model Context Protocol) server that gives AI agents access to your local photos and videos through indexing and natural language search — all processing happens on your machine.
-                </p>
-                <h3 style="color: #1f2937; font-size: 1.125rem; margin-top: 1rem;">🔌 Use it with:</h3>
-                <ul style="color: #4b5563; line-height: 1.8; margin-bottom: 0;">
-                    <li>🌐 This Web UI on your machine or on Hugging Face Spaces</li>
-                    <li>🤖 Claude Desktop (via MCP integration)</li>
-                    <li>💻 Coding agents and AI assistants (local or cloud)</li>
-                </ul>
+            <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1.5rem; min-height: 320px; display: flex; flex-direction: column;">
+                <div>
+                    <h3 style="margin-top: 0; color: #1f2937; font-size: 1.125rem;">💡 What is this?</h3>
+                    <p style="color: #4b5563; line-height: 1.6;">
+                        An MCP (Model Context Protocol) server that gives AI agents access to your local photos and videos through indexing and natural language search — all processing happens on your machine.
+                    </p>
+                    <h3 style="color: #1f2937; font-size: 1.125rem; margin-top: 1rem;">🔌 Use it with:</h3>
+                    <ul style="color: #4b5563; line-height: 1.8; margin-bottom: 0;">
+                        <li>🌐 This Web UI on your machine or on Hugging Face Spaces</li>
+                        <li>🤖 Claude Desktop (via MCP integration)</li>
+                        <li>💻 Coding agents and AI assistants (local or cloud)</li>
+                    </ul>
+                </div>
             </div>
             """)
 
         # Card 2: How it works
-        with gr.Column():
+        with gr.Column(scale=1):
             gr.HTML("""
-            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 0.5rem; padding: 1.5rem; height: 100%;">
-                <h3 style="margin-top: 0; color: #166534; font-size: 1.125rem;">⚙️ How it works</h3>
-                <ol style="color: #15803d; line-height: 1.8; margin-bottom: 0; padding-left: 1.25rem;">
-                    <li>Indexes your local media using <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank" style="color: #16a34a; text-decoration: underline;">SigLIP</a> (local AI vision model)</li>
-                    <li>Exposes semantic search via MCP protocol</li>
-                    <li>Enables AI agents to look up your local media using natural language queries</li>
-                </ol>
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 0.5rem; padding: 1.5rem; min-height: 320px; display: flex; flex-direction: column;">
+                <div>
+                    <h3 style="margin-top: 0; color: #166534; font-size: 1.125rem;">⚙️ How it works</h3>
+                    <ol style="color: #15803d; line-height: 1.8; margin-bottom: 0; padding-left: 1.25rem;">
+                        <li>Indexes your local media using <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank" style="color: #16a34a; text-decoration: underline;">SigLIP</a> (local AI vision model)</li>
+                        <li>Exposes semantic search via MCP protocol</li>
+                        <li>Enables AI agents to look up your local media using natural language queries</li>
+                    </ol>
+                </div>
             </div>
             """)
 
         # Card 3: Privacy-First Architecture
-        with gr.Column():
+        with gr.Column(scale=1):
             gr.HTML("""
-            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.5rem; padding: 1.5rem; height: 100%;">
-                <h3 style="margin-top: 0; color: #1e40af; font-size: 1.125rem;">🔒 Privacy-First Architecture</h3>
-                <ul style="color: #1e3a8a; line-height: 1.8; margin-bottom: 0; list-style: none; padding-left: 0;">
-                    <li>✓ SigLIP AI model runs entirely on your CPU/GPU</li>
-                    <li>✓ All indexing and search happens locally</li>
-                    <li>✓ Media files never uploaded or transmitted</li>
-                    <li>✓ MCP connections are local-only (localhost)</li>
-                    <!-- li>✓ No external API calls or cloud dependencies</li -->
-                </ul>
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.5rem; padding: 1.5rem; min-height: 320px; display: flex; flex-direction: column;">
+                <div>
+                    <h3 style="margin-top: 0; color: #1e40af; font-size: 1.125rem;">🔒 Privacy-First Architecture</h3>
+                    <ul style="color: #1e3a8a; line-height: 1.8; margin-bottom: 0; list-style: none; padding-left: 0;">
+                        <li>✓ SigLIP AI model runs entirely on your CPU/GPU</li>
+                        <li>✓ All indexing and search happens locally</li>
+                        <li>✓ Media files never uploaded or transmitted</li>
+                        <li>✓ MCP connections are local-only (localhost)</li>
+                        <!-- li>✓ No external API calls or cloud dependencies</li -->
+                    </ul>
+                </div>
             </div>
             """)
 
@@ -440,9 +446,8 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
         Search Your Media with Natural Language
         AI-powered semantic search finds photos and videos by description, not just filenames.
 
-        **Try queries like:**
-        - "sunset at the beach" • "people celebrating" • "food on a table"
-        - "outdoor activities" • "technology or computers" • "natural scenery"
+        **Try queries like:** 
+        - "sunset at the beach" • "people celebrating" • "food on a table" • "outdoor activities" • "technology or computers" • "natural scenery"
 
         **Currently indexed:** `{MEDIA_DIR}`
         """)
