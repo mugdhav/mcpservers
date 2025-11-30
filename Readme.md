@@ -1,15 +1,15 @@
 ---
-title: Local AI Media Scout
+title: Local AI Media Scout - Hackathon Space Submission
 emoji: 🎬
 colorFrom: green
 colorTo: blue
 sdk: gradio
-sdk_version: 5.9.1
+sdk_version: "6.0.0"
 app_file: app.py
 pinned: false
 tags:
 - building-mcp-track-consumer
-- mcp
+- building-mcp-track-creative
 ---
 
 # 🎬 Local AI Media Scout
