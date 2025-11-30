@@ -384,10 +384,9 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
     An MCP (Model Context Protocol) server that gives AI agents access to your local photos and videos through indexing and natural language search — all processing happens on your machine.
 
     **Use it with:**
-    - 🌐 This Web UI on you machine or on Hugging Face Spaces (for testing and direct use)
+    - 🌐 This Web UI on your machine or on Hugging Face Spaces (for testing and direct use)
     - 🤖 Claude Desktop (via MCP integration)
     - 💻 Coding agents and AI assistants (local or cloud)
-
 
     **How it works:**
     1. Indexes your local media using [SigLIP](https://huggingface.co/google/siglip-base-patch16-224) (local AI vision model).
@@ -400,22 +399,6 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
     - ✓ Media files never uploaded or transmitted.
     - ✓ MCP connections are local-only (localhost).
     - ✓ No external API calls or cloud dependencies.
-
-    **Available MCP Tools:**
-
-    AI assistants connected to this server can use these tools:
-
-    - **`semantic_search(query, media_type, top_k)`**
-      Search your media using natural language (for example, "sunset at beach", "people celebrating")
-
-    - **`get_media_details(file_path)`**
-      Get metadata about a specific media file (size, type, indexed status)
-
-    - **`get_index_stats()`**
-      View statistics about indexed media (file counts, total size, media types)
-
-    - **`reindex_media(force)`**
-      Rebuild the search index after adding/removing media files
     """)
 
     # Tab 1: Semantic Search
@@ -542,6 +525,23 @@ with gr.Blocks(title="Local AI Media Scout") as demo:
     # Footer
     gr.Markdown(f"""
     ---
+    
+    **Available MCP Tools:**
+
+    AI assistants connected to this server can use these tools:
+
+    - **`semantic_search(query, media_type, top_k)`**
+      Search your media using natural language (for example, "sunset at beach", "people celebrating")
+
+    - **`get_media_details(file_path)`**
+      Get metadata about a specific media file (size, type, indexed status)
+
+    - **`get_index_stats()`**
+      View statistics about indexed media (file counts, total size, media types)
+
+    - **`reindex_media(force)`**
+      Rebuild the search index after adding/removing media files
+
 
     **Connection Details:**
     - 🌐 Web UI: `http://localhost:7860`
